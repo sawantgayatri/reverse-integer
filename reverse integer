@@ -1,0 +1,25 @@
+#include <limits>
+#include <cmath>
+
+class Solution {
+public:
+    int reverse(int x) {
+        long long reversed_x = 0;
+        int original_x = x;
+
+        while (x != 0) {
+            int digit = x % 10;
+            reversed_x = reversed_x * 10 + digit;
+            x /= 10;
+        }
+
+        // Check for overflow against 32-bit signed integer limits
+        // std::numeric_limits<int>::max() gives 2^31 - 1
+        // std::numeric_limits<int>::min() gives -2^31
+        if (reversed_x > std::numeric_limits<int>::max() || reversed_x < std::numeric_limits<int>::min()) {
+            return 0;
+        }
+
+        return static_cast<int>(reversed_x);
+    }
+};
